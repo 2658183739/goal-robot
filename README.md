@@ -14,6 +14,7 @@
 - `TECHNICAL_SOLUTION.md`：附录 A 技术方案与 Demo 说明
 - `PROJECT_ONE_PAGER.md`：附录 B 项目一页纸
 - `REPRODUCE.md`：部署、复现和端点说明
+- `EVALUATOR_SETUP.md`：组委会后台评测的模型交付、启动和验收步骤
 - `EVIDENCE_STATUS.md`：证据、指标和限制的逐项状态
 - `release_manifest.json`：首版包身份、来源和哈希说明
 - `source/`：不含权重的策略服务相关源码快照
@@ -27,3 +28,7 @@
 3. RoboDojo/X-Eval Assets 与训练数据不随仓库上传；评测环境需自行提供合法、兼容的版本。
 4. 早期公网 relay 地址已经失效，未作为本仓库的评测入口或运行依赖保留。
 5. 第三方模型、代码、数据和依赖的许可证/归属需要在最终提交前按上游条款补齐。
+
+## 模型交付
+
+完整 VLA checkpoint 不会上传到 GitHub。参赛者将通过回复组委会邮件提供百度网盘分享链接、提取码和模型完整性清单；下载后请按 `EVALUATOR_SETUP.md` 的固定目录解压并完成哈希校验，再启动策略服务。

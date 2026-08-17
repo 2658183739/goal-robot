@@ -1,0 +1,18 @@
+policy_name: Pi05_AgentSupervisedUnified
+protocol: ws
+host: localhost
+bench_name: null
+task_name: null
+env_cfg_type: null
+seed: null
+eval_batch: false
+
+checkpoint_num: 199
+result_dir: "./results/pi05_agent_supervised_unified/"
+obs_transform_pipeline: "xspark-v1.0"
+
+action_type: joint
+policy_uv_env_path: ../Pi_05/openpi
+train_config_name: pi05_base_aloha_lora_curriculum_sim_arx-x5
+repo_id: goai_weak_domain_officialnorm_v1
+port: 6000

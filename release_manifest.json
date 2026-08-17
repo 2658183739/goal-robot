@@ -1,0 +1,23 @@
+{
+  "schema": "goai-bv2-submission-package-v1",
+  "package_id": "goai_bv2_submission_v1_20260816a",
+  "created_at": "2026-08-16",
+  "project": "Pi05 GOAI B-v2 Unified Policy",
+  "policy_name": "Pi_05",
+  "action_type": "joint",
+  "action_dim": 14,
+  "training_windows": 2400,
+  "training_checkpoint_step": 599,
+  "base_checkpoint_step": 199,
+  "adapter": "goai12_unified",
+  "submission_route": "code_repository_for_organizer_backend_evaluation",
+  "legacy_public_endpoints_included": false,
+  "official_score": null,
+  "weights_included": false,
+  "weights_note": "Full checkpoint remains in the local deployment environment and is not copied into this review package.",
+  "known_risks": [
+    "repository omits the full checkpoint, simulator Assets, and training data",
+    "licenses and third-party attribution need final completion",
+    "quick12 is preliminary and does not establish behavior improvement"
+  ]
+}

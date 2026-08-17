@@ -1,0 +1,23 @@
+# Do not commit reproducible-environment byproducts or non-distributable artifacts.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+*.log
+logs/
+checkpoints/
+campaign/
+Assets/
+datasets/
+data/
+output/
+*.zip
+*.tar.gz
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.bin
+node_modules/

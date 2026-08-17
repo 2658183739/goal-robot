@@ -1,0 +1,18 @@
+{
+  "schema": "goai-bv2-training-summary-v1",
+  "status": "PASS",
+  "adapter": "goai12_unified",
+  "training_windows": 2400,
+  "tasks": 12,
+  "base_checkpoint_step": 199,
+  "deployed_checkpoint_step": 599,
+  "params_file_count": 13,
+  "params_size_bytes": 5339103617,
+  "params_tree_sha256": "e51005f3e3c9945cfeda6b4ad16fd40c9edda4098f4819195038ca65e05b6914",
+  "norm_stats_sha256": "ad7dea3e3c9945cfeda6b4ad16fd40c9edda4098f4819195038ca65e05b6914db5",
+  "failure_actions_behavior_cloned": false,
+  "standard_text_dpo_used": false,
+  "awr_applied": false,
+  "rl_authorized": false,
+  "official_score": null
+}

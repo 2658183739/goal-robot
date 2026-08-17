@@ -1,0 +1,15 @@
+[Unit]
+Description=GOAI B-v2 local Policy Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=GOAI_BV2_LOCAL_ROOT=%h/goai_bv2_submission
+Environment=GOAI_POLICY_INTERNAL_PORT=6000
+ExecStart=%h/goai_bv2_submission/run_goai_bv2_submission_server_local.sh --foreground
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

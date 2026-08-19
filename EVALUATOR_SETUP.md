@@ -2,6 +2,22 @@
 
 本仓库可部署在组委会评测后端或本地审查机器上，包含 TriView-Pi05 的双臂策略代码、运行配置和官方动作接口辅助工具。完整 mixed200 `checkpoint/199` 通过独立模型归档交付；策略服务与评测器可以在同一台机器上运行，不需要参赛方提供公网服务器或网络隧道。
 
+## 交付物分工
+
+| 内容 | 交付渠道 | 说明 |
+| --- | --- | --- |
+| 策略代码、配置、部署脚本、评测工具、项目材料 | GitHub：`https://github.com/2658183739/goal-robot` | 直接克隆仓库 |
+| mixed200 `checkpoint/199` 模型权重 | 百度网盘 | 只下载 `goai_mixed200_weights_step199.tar`，下载地址和提取码由参赛者通过报名平台提供 |
+| 原始训练数据、Isaac Assets、训练日志和环境缓存 | 不交付 | 不属于赛题一代码/权重交付内容 |
+
+模型归档约 5.47 GB（约 5.10 GiB），SHA-256 为：
+
+```text
+8bdbe1512751979ca6f3b763d756e29cf7d7f5840d4144db55c5f220a5db6e1d
+```
+
+不要用其他检查点替换该归档。代码仓库中的 `MODEL_SHA256SUMS`、`config/mixed200_199.json` 和本文件共同定义本次提交的模型身份。
+
 ## 目录结构
 
 ```text
@@ -20,6 +36,38 @@ python3 evaluation/verify_repository.py
 ```
 
 该命令只核对公开代码仓库，不启动 GPU 推理、训练或 Isaac 仿真。恢复权重后的完整检查命令见下方。
+
+## 从下载到启动
+
+以下命令假设仓库目录为 `<repository_root>`，模型归档已下载到该目录：
+
+```bash
+cd <repository_root>
+
+# 1. 先核对百度网盘下载的归档，哈希不一致时停止
+sha256sum goai_mixed200_weights_step199.tar
+
+# 2. 解压到仓库根目录；归档内部已包含 weights/mixed200_199/...
+tar -xf goai_mixed200_weights_step199.tar -C .
+
+# 3. 同时核对归档、检查点元数据和归一化统计
+sha256sum -c MODEL_SHA256SUMS
+test -d weights/mixed200_199/checkpoint/199/params
+test -f weights/mixed200_199/checkpoint/199/_CHECKPOINT_METADATA
+test -f weights/mixed200_199/checkpoint/199/assets/official1200_current5_mix_officialnorm_v1/norm_stats.json
+
+# 4. 做不启动 GPU 的仓库自检
+python3 evaluation/verify_repository.py
+
+# 5. 安装 OpenPI 运行环境
+export GOAI_MIXED200_LOCAL_ROOT="<repository_root>"
+bash deploy/setup_mixed200_local_env.sh
+
+# 6. 启动本地策略服务；保持该终端运行
+bash deploy/run_mixed200_submission_server_local.sh --foreground
+```
+
+默认策略地址为 `ws://127.0.0.1:6000`。官方评测器连接该地址后，按组委会提供的任务清单启动评测。任务和布局由官方评测器控制，策略服务不负责生成任务或成绩。
 
 ## 启动策略服务
 
@@ -44,6 +92,17 @@ test -f <repository_root>/weights/mixed200_199/checkpoint/199/assets/official120
 权重归档 SHA-256：`8bdbe1512751979ca6f3b763d756e29cf7d7f5840d4144db55c5f220a5db6e1d`。未通过哈希校验时，不应继续评测，也不应使用其他检查点替代。
 
 任务、布局、环境重置和成功判定均由官方评测器控制。每个用例应同时生成官方 `_result.json` 和与轨迹绑定的严格评测证据；不能仅凭策略服务或外层脚本正常退出判定任务成功。
+
+## 评测完成后的记录
+
+请保留以下信息，便于复核：
+
+1. 评测时使用的 GitHub commit SHA。
+2. 权重归档 SHA-256，以及解压后 `_CHECKPOINT_METADATA` 和 `norm_stats.json` 的校验结果。
+3. 官方评测器生成的每个 `_result.json` 和对应的严格轨迹证据。
+4. 使用的任务、布局、seed、策略服务端口和评测器版本。
+
+外层启动脚本退出码为 0 只能说明进程正常结束，不能单独作为任务成功依据。
 
 ## 提交信息
 

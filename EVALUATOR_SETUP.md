@@ -1,6 +1,6 @@
 # 评测方部署说明：TriView-Pi05 赛题一
 
-本仓库可部署在组委会评测后端或本地审查机器上，包含 TriView-Pi05 的双臂策略代码、运行配置和官方动作接口辅助工具。完整 mixed200 `checkpoint/199` 通过独立模型归档交付；策略服务与评测器可以在同一台机器上运行，不需要参赛方提供公网服务器或网络隧道。
+本仓库包含 TriView-Pi05 的双臂策略代码、运行配置和官方动作接口辅助工具。完整 mixed200 `checkpoint/199` 通过独立模型归档交付，由组委会在官方评测环境中加载并评测；不要求参赛方提供公网服务器或网络隧道。
 
 ## 交付物分工
 
@@ -41,7 +41,7 @@ python3 evaluation/verify_repository.py
 
 该命令只核对公开代码仓库，不启动 GPU 推理、训练或 Isaac 仿真。恢复权重后的完整检查命令见下方。
 
-## 从下载到启动
+## 从下载到官方评测
 
 以下命令假设仓库目录为 `<repository_root>`，模型归档已下载到该目录：
 
@@ -63,17 +63,16 @@ test -f weights/mixed200_199/checkpoint/199/assets/official1200_current5_mix_off
 # 4. 做不启动 GPU 的仓库自检
 python3 evaluation/verify_repository.py
 
-# 5. 安装 OpenPI 运行环境
-export GOAI_MIXED200_LOCAL_ROOT="<repository_root>"
-bash deploy/setup_mixed200_local_env.sh
-
-# 6. 启动本地策略服务；保持该终端运行
-bash deploy/run_mixed200_submission_server_local.sh --foreground
+# 5. 评测方在官方评测环境中加载以下固定身份
+#    policy_name: Pi05_CurrentStack
+#    checkpoint: weights/mixed200_199/checkpoint/199
+#    config: config/mixed200_199.json
+#    action_type: joint, action_dim: 14, env_cfg_type: arx_x5
 ```
 
-默认策略地址为 `ws://127.0.0.1:6000`。官方评测器连接该地址后，按组委会提供的任务清单启动评测。任务和布局由官方评测器控制，策略服务不负责生成任务或成绩。
+正式评测请使用组委会提供的官方 evaluator/runner，直接加载上述 checkpoint 和仓库中的 `Pi05_CurrentStack` 适配层，再按官方任务清单运行。任务、布局、seed 和成功判定由官方评测器控制。仓库内的本地 WebSocket 启动脚本仅用于兼容性自测，不是本次提交的公网服务要求。
 
-## 启动策略服务
+## 本地兼容性自测（可选）
 
 ```bash
 export GOAI_MIXED200_LOCAL_ROOT="<repository_root>"
@@ -81,7 +80,7 @@ bash <repository_root>/deploy/setup_mixed200_local_env.sh
 bash <repository_root>/deploy/run_mixed200_submission_server_local.sh --foreground
 ```
 
-完整模型恢复后，本机默认连接地址为 `ws://127.0.0.1:6000`。启动脚本监听 `0.0.0.0:6000`，如部署环境与其他主机共享网络，请限制该端口的访问范围。
+如果评测方需要验证协议适配，可在本地环境启动策略服务；这一步不是官方评测的必要条件，也不需要对外暴露端口。
 
 ## 权重与完整校验
 
@@ -104,9 +103,9 @@ test -f <repository_root>/weights/mixed200_199/checkpoint/199/assets/official120
 1. 评测时使用的 GitHub commit SHA。
 2. 权重归档 SHA-256，以及解压后 `_CHECKPOINT_METADATA` 和 `norm_stats.json` 的校验结果。
 3. 官方评测器生成的每个 `_result.json` 和对应的严格轨迹证据。
-4. 使用的任务、布局、seed、策略服务端口和评测器版本。
+4. 使用的任务、布局、seed、checkpoint 路径和评测器版本。
 
-外层启动脚本退出码为 0 只能说明进程正常结束，不能单独作为任务成功依据。
+外层评测脚本退出码为 0 只能说明脚本正常结束，不能单独作为任务成功依据。
 
 ## 提交信息
 

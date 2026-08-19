@@ -7,10 +7,14 @@
 | 内容 | 交付渠道 | 说明 |
 | --- | --- | --- |
 | 策略代码、配置、部署脚本、评测工具、项目材料 | GitHub：`https://github.com/2658183739/goal-robot` | 直接克隆仓库 |
-| mixed200 `checkpoint/199` 模型权重 | 百度网盘 | 只下载 `goai_mixed200_weights_step199.tar`，下载地址和提取码由参赛者通过报名平台提供 |
+| mixed200 `checkpoint/199` 模型权重 | 百度网盘 | 只下载 `goai_mixed200_weights_step199.tar`；提取码不写入公开仓库，由参赛者单独提供 |
 | 原始训练数据、Isaac Assets、训练日志和环境缓存 | 不交付 | 不属于赛题一代码/权重交付内容 |
 
-模型归档约 5.47 GB（约 5.10 GiB），SHA-256 为：
+模型归档约 5.47 GB（约 5.10 GiB）。百度网盘分享地址为：
+
+`https://pan.baidu.com/s/1edoQilBJVT4irQu4oVX5eA`
+
+SHA-256 为：
 
 ```text
 8bdbe1512751979ca6f3b763d756e29cf7d7f5840d4144db55c5f220a5db6e1d

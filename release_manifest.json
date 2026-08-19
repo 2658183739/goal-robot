@@ -20,6 +20,8 @@
   "norm_stats_sha256": "ad7dea3e3d2bcdb348945fe03422ab1adccd03baf67318b1a1d153dfe8694db5",
   "weights_included": false,
   "weights_archive": "goai_mixed200_weights_step199.tar",
+  "weights_download_url": "https://pan.baidu.com/s/1edoQilBJVT4irQu4oVX5eA",
+  "weights_share_code_delivery": "provided_separately_from_public_repository",
   "weights_sha256": "8bdbe1512751979ca6f3b763d756e29cf7d7f5840d4144db55c5f220a5db6e1d",
   "weights_path_after_restore": "weights/mixed200_199/checkpoint/199",
   "local_demo": true,

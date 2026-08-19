@@ -1,14 +1,10 @@
 {
-  "schema": "goai-bv2-quick12-preliminary-v1",
-  "status": "PRELIMINARY_ONLY",
-  "layout_ids": [6],
-  "episode_count": 12,
-  "success_count": 2,
-  "mean_score": 0.20833333333333334,
-  "baseline_mean_score": 0.2041666666666667,
-  "mean_score_delta": 0.004166666666666652,
-  "success_delta": 0,
-  "full48_required_for_improvement_claim": true,
-  "behavior_improvement_claim": false,
-  "official_score": null
+  "schema": "goai-mixed200-fixed-screen-v1",
+  "layout": 0,
+  "seed": 0,
+  "tasks": 12,
+  "successes": 2,
+  "mean_score": 0.2541666667,
+  "status": "preliminary_internal_only",
+  "not_official_score": true
 }

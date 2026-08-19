@@ -1,0 +1,20 @@
+{
+  "track": "track1_dual_arm_manipulation",
+  "policy_name": "Pi05_CurrentStack",
+  "base_checkpoint": "official_pi05_step59999_full",
+  "checkpoint_num": 199,
+  "checkpoint_path": "weights/mixed200_199/checkpoint/199",
+  "norm_asset_id": "official1200_current5_mix_officialnorm_v1",
+  "norm_stats_sha256": "ad7dea3e3d2bcdb348945fe03422ab1adccd03baf67318b1a1d153dfe8694db5",
+  "bench_name": "RoboDojo",
+  "task_name": "stack_bowls",
+  "env_cfg_type": "arx_x5",
+  "action_type": "joint",
+  "action_dim": 14,
+  "default_port": 6000,
+  "train_config_name": "pi05_base_aloha_lora_curriculum_sim_arx-x5",
+  "official_tasks": 12,
+  "official_episodes": 1200,
+  "training_steps": 200,
+  "public_server_required": false
+}

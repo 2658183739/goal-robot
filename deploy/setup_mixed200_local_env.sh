@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-local_root="${GOAI_BV2_LOCAL_ROOT:-${HOME}/goai_bv2_submission}"
-project="${local_root}/code/RoboDojo/XPolicyLab/policy/Pi_05/openpi"
+local_root="${GOAI_MIXED200_LOCAL_ROOT:-${HOME}/goai_mixed200_submission}"
+project="${local_root}/source/RoboDojo/XPolicyLab/policy/Pi_05/openpi"
 log_dir="${local_root}/logs"
 uv_bin="${HOME}/miniforge3/bin/uv"
 

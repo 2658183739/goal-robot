@@ -1,0 +1,15 @@
+[Unit]
+Description=GOAI mixed200 local Policy Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=GOAI_MIXED200_LOCAL_ROOT=%h/goai_mixed200_submission
+Environment=GOAI_POLICY_INTERNAL_PORT=6000
+ExecStart=%h/goai_mixed200_submission/deploy/run_mixed200_submission_server_local.sh --foreground
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

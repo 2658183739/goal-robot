@@ -1,0 +1,34 @@
+{
+  "base_params": "/root/gpufree-data/work/robodojo_l40/checkpoints/pi05-59999/59999/params",
+  "frozen_exact_after_runtime_dtype_cast": true,
+  "frozen_parameter_count": 51,
+  "lora_nonzero_parameter_count": 10,
+  "lora_parameter_count": 10,
+  "lora_parameter_digests": {
+    "PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_a": "4b4f7c79a9915adf1c54aef9e9b7d403e3097ac98ef494b83a623f758ebd63f4",
+    "PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_b": "ddeb9ef7f77023c6dfbac15108e8bf64a222854952e8c031287ec7f838126ad5",
+    "PaliGemma/llm/layers/attn/kv_einsum_1/lora_a": "49b6bdfa12e3c45225ea0e76be0b45ca8d65aaa69a04bf3240caeb4f16ea6ba1",
+    "PaliGemma/llm/layers/attn/kv_einsum_1/lora_b": "3f65648f76471a23e467d3f39d11f3bb58f190d047086b899acbe3394eff7aa0",
+    "PaliGemma/llm/layers/attn/q_einsum_1/lora_a": "88ebc6a84338d6fbf189ae6ac86d916c0e92a9c9ab1ab0e0a2693d53ce599bb3",
+    "PaliGemma/llm/layers/attn/q_einsum_1/lora_b": "075878154736c94853f14a34694059269753475563d4228411847fed86b42aa7",
+    "PaliGemma/llm/layers/mlp_1/gating_einsum_lora_a": "99b4646d0ecac395c740131744c9075b875f553273e3727620adbce4c1932635",
+    "PaliGemma/llm/layers/mlp_1/gating_einsum_lora_b": "e9d337841d79ca82298ddca7f231c76335eac5d841acdcbe9b8550cd08551064",
+    "PaliGemma/llm/layers/mlp_1/linear_lora_a": "c56231e8fa2057d70b44cd1d1d2f3d97673494bdc6a73a2e203042f7a788a90d",
+    "PaliGemma/llm/layers/mlp_1/linear_lora_b": "4d93cb5480b49af068510e545398cff80b4c1ffd97a13192471d25b55cfa9ce1"
+  },
+  "lora_parameter_paths": [
+    "PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_a",
+    "PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_b",
+    "PaliGemma/llm/layers/attn/kv_einsum_1/lora_a",
+    "PaliGemma/llm/layers/attn/kv_einsum_1/lora_b",
+    "PaliGemma/llm/layers/attn/q_einsum_1/lora_a",
+    "PaliGemma/llm/layers/attn/q_einsum_1/lora_b",
+    "PaliGemma/llm/layers/mlp_1/gating_einsum_lora_a",
+    "PaliGemma/llm/layers/mlp_1/gating_einsum_lora_b",
+    "PaliGemma/llm/layers/mlp_1/linear_lora_a",
+    "PaliGemma/llm/layers/mlp_1/linear_lora_b"
+  ],
+  "schema": "robodojo-pi05-checkpoint-delta-v1",
+  "trained_double_restore_exact": true,
+  "trained_params": "/root/gpufree-data/work/robodojo_l40/official1200_current5_mix/official1200_current5_mix_short200_20260812a/checkpoint/199/params"
+}

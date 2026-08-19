@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pi05 mixed200 双臂操作策略</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5f6b76;
+      --line: #d9dee3;
+      --paper: #ffffff;
+      --canvas: #f4f6f7;
+      --accent: #0b6b53;
+      --code: #eef1f3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+    main {
+      width: min(920px, calc(100% - 32px));
+      margin: 32px auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: clamp(24px, 5vw, 52px);
+    }
+    h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.25; }
+    h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.4; }
+    p { margin: 0; }
+    section { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 24px; }
+    .eyebrow { margin-bottom: 8px; color: var(--accent); font-weight: 700; }
+    .summary { max-width: 760px; color: var(--muted); font-size: 17px; }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
+    .fact dt { color: var(--muted); font-size: 14px; }
+    .fact dd { margin: 2px 0 0; font-weight: 650; overflow-wrap: anywhere; }
+    code { background: var(--code); border-radius: 3px; padding: 2px 6px; overflow-wrap: anywhere; }
+    .notice { border-left: 3px solid var(--accent); padding-left: 16px; color: var(--muted); }
+    @media (max-width: 640px) {
+      main { margin: 16px auto; padding: 24px 20px; }
+      h1 { font-size: 30px; }
+      .facts { grid-template-columns: 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">GOAI 2026 · 赛道一</p>
+    <h1>Pi05 mixed200 双臂操作策略</h1>
+    <p class="summary">基于 Pi0.5 / OpenPI 的双臂视觉语言动作策略，面向 ARX-X5 关节控制，以本地 WebSocket 服务接入官方评测链路。</p>
+
+    <section>
+      <h2>模型信息</h2>
+      <dl class="facts">
+        <div class="fact"><dt>提交权重</dt><dd>mixed200 checkpoint/199</dd></div>
+        <div class="fact"><dt>模型基座</dt><dd>官方 Pi0.5 step 59999 full</dd></div>
+        <div class="fact"><dt>动作空间</dt><dd>ARX-X5 双臂 14 维 joint</dd></div>
+        <div class="fact"><dt>训练记录</dt><dd>200 个优化器步</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>本地接入</h2>
+      <p>策略服务默认从 <code>ws://127.0.0.1:6000</code> 访问。任务选择、环境重置和成功判定均由组委会官方评测器负责。</p>
+    </section>
+
+    <section>
+      <h2>验证范围</h2>
+      <p class="notice">内部固定 <code>layout0/seed0</code> 测试记录为 2/12 成功、平均分 0.2541666667，仅用于核对模型版本和运行链路，不代表官方评测成绩，也不替代完整布局测试。</p>
+    </section>
+  </main>
+</body>
+</html>
